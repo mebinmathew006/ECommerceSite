@@ -1,0 +1,126 @@
+{%include 'user_header.html'%}
+<!-- ======= Hero Section ======= -->
+<section id="hero">
+    <div class="hero-container">
+      <div id="heroCarousel" data-bs-interval="5000" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+        <ol class="carousel-indicators" id="hero-carousel-indicators"></ol>
+
+        <div class="carousel-inner" role="listbox">
+
+          <!-- Slide 1 -->
+          <div class="carousel-item active" style="background-image: url(/static/assets/img/slide/slide-1.jpg);">
+            <div class="carousel-container">
+              <div class="carousel-content">
+                <h1 style="color: white;" class="animate__animated animate__fadeInDown">Buying History</h1>
+                <h3 style="color: rgb(167, 162, 162);" class="animate__animated animate__fadeInDown">Scroll Down</h3>
+                 <div>
+                </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </section><!-- End Hero --> 
+{%if data['check']==0%}    
+    <form method="post" enctype="multipart/form-data">
+        <h1>Rate and Review</h1>
+            <meta charset="UTF-8">
+            <link rel="stylesheet" type="text/css" href="style.css">
+            
+            <div class="rate">
+                <h4 style="color: black;">Give Your Rating</h4>
+              <input type="radio" id="star5" name="rate" value="5" required />
+              <label for="star5" title="text">5 stars</label>
+              <input type="radio" id="star4" name="rate" value="4" required/>
+              <label for="star4" title="text">4 stars</label>
+              <input type="radio" id="star3" name="rate" value="3" required/>
+              <label for="star3" title="text">3 stars</label>
+              <input type="radio" id="star2" name="rate" value="2" required/>
+              <label for="star2" title="text">2 stars</label>
+              <input type="radio" id="star1" name="rate" value="1" required/>
+              <label for="star1" title="text">1 star</label>
+            </div>  
+            <table>
+                <tr><th > <b> Review </b></th></tr>
+                <tr> <td> <textarea name="feed" required></textarea></td></tr>
+                <tr><td align="center"> <input type="submit" name="sub_review" value="Submit" class="btn btn-primary"></td></tr></table>
+        </form>
+        {%else%}
+<form method="post" > 
+<table class="table"  align="center" >
+       <tr>
+           <th>Sl.No</th>
+           <th>Product Name</th>
+           <th>Details</th>
+           <th>Rate</th>
+           <th>Quantity</th>
+           <th>Status</th>
+           <th>Rate</th>
+           
+       </tr>
+        {%for i in data['all']%}
+        <tr>
+           <td>{{loop.index}}</td>
+           <td>{{i['product_name']}}</td>
+           <td>{{i['details']}}</td>
+           <td>{{i['amount']}}</td>
+           <td>{{i['quantity']}}</td>
+           <td>{{i['status']}}</td>
+           {%if i['status']=="reviewed"%}
+           <td>Already Reviewed</td>
+           {%else%}
+           <td><a href="?action=rate&pid={{i['product_id']}}&omid={{i['order_master_id']}}">Rate</a></td>
+           {%endif%}
+           {%endfor%}
+        </tr>
+          
+          
+</table>
+{%endif%}
+
+
+</form>
+{%include 'footer.html'%}
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+    }
+    .rate {
+        float: left;
+        height: 46px;
+        padding: 0 10px;
+       
+    }
+    .rate:not(:checked) > input {
+        position:absolute;
+        top:-9999px;
+    }
+    .rate:not(:checked) > label {
+        float:right;
+        width:1em;
+        overflow:hidden;
+        white-space:nowrap;
+        cursor:pointer;
+        font-size:30px;
+        color:#ccc;
+    }
+    .rate:not(:checked) > label:before {
+        content: '★ ';
+    }
+    .rate > input:checked ~ label {
+        color: #ffc700;    
+    }
+    .rate:not(:checked) > label:hover,
+    .rate:not(:checked) > label:hover ~ label {
+        color: #deb217;  
+    }
+    .rate > input:checked + label:hover,
+    .rate > input:checked + label:hover ~ label,
+    .rate > input:checked ~ label:hover,
+    .rate > input:checked ~ label:hover ~ label,
+    .rate > label:hover ~ input:checked ~ label {
+        color: #c59b08;
+    }

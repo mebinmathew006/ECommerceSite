@@ -1,0 +1,89 @@
+{%include 'admin_header.html'%}
+<!-- ======= Hero Section ======= -->
+<section id="hero">
+    <div class="hero-container">
+      <div id="heroCarousel" data-bs-interval="5000" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+        <ol class="carousel-indicators" id="hero-carousel-indicators"></ol>
+
+        <div class="carousel-inner" role="listbox">
+
+          <!-- Slide 1 -->
+          <div class="carousel-item active" style="background-image: url(/static/assets/img/slide/slide-1.jpg);">
+            <div class="carousel-container">
+              <div class="carousel-content">
+                <h1 style="color: white;" class="animate__animated animate__fadeInDown">Manage Category</h1>
+                <h3 style="color: rgb(167, 162, 162);" class="animate__animated animate__fadeInDown">Scroll Down</h3>
+                 <div>
+                </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </section><!-- End Hero --> 
+        <h1>Manage Category</h1>
+        
+    
+  <form method="post">
+    {%if data['up']%}
+
+    <h2>Update category</h2>
+
+    <table  style="width: 600px;color: azure;">
+        
+        <tr>
+            <th>Category</th>
+            <td><input type="text"  name="category" value="{{data['up'][0]['category_name']}}" required class="form-control"></td>
+        </tr>
+        
+        <tr>
+            <td align="center" colspan="2"><input type="submit"  name="category_upd" value="Update" class="btn btn-primary"></td>
+        </tr>
+        
+    </table>
+    
+    {%else%}
+    <h1 >Add category</h1>
+
+    <table style="width: 400px;color: azure;">
+        
+        <tr>
+            <th>Category</th>
+            <td><input type="text"  name="category1"  required class="form-control"></td>
+        </tr>
+        
+        <tr>
+            <td align="center" colspan="2"><input type="submit"  name="category_add" value="Add" class="btn btn-primary"></td>
+        </tr>  
+       
+       
+        
+    </table>
+    {%endif%}
+    
+    <table  style="border-collapse: separate; border-spacing: 10px;"border="5">
+        <tr>
+            <th>SL.No</th>
+            <th>Category</th>
+            <th>Delete</th>
+            <th>Update</th>
+        </tr>
+        {%for i in data['all']%}
+        <tr>
+            <td>{{loop.index}}</td>        
+            <td>{{i['category_name']}}</td>
+            <td ><a href="?action=delete&category_id={{i['category_id']}}" class="btn btn-success">Delete</a></td>
+            <td><a href="?action=update&category_id={{i['category_id']}}" class="btn btn-success">Update</a></td>
+        </tr>
+        {%endfor%}
+    </table>
+    
+          </form>
+
+          
+
+       
+
+{%include 'footer.html'%}

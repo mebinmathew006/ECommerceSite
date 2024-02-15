@@ -1,0 +1,119 @@
+{%include 'shop_header.html'%}
+<!-- ======= Hero Section ======= -->
+<section id="hero">
+    <div class="hero-container">
+      <div id="heroCarousel" data-bs-interval="5000" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+        <ol class="carousel-indicators" id="hero-carousel-indicators"></ol>
+
+        <div class="carousel-inner" role="listbox">
+
+          <!-- Slide 1 -->
+          <div class="carousel-item active" style="background-image: url(/static/assets/img/slide/slide-1.jpg);">
+            <div class="carousel-container">
+              <div class="carousel-content">
+                <h1 style="color: white;" class="animate__animated animate__fadeInDown">View Orders</h1>
+                <h3 style="color: rgb(167, 162, 162);" class="animate__animated animate__fadeInDown">Scroll Down</h3>
+                 <div>
+                </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </section><!-- End Hero --> 
+<form method="post">
+{%if data['user']%} 
+<table class="table" style="width: 800px; padding: 10px;" align="center" border="5px">
+    <tr>
+        <th>SL.No</th>
+        <th>User Name</th>
+        <th>House Name</th>
+        <th>Place</th>
+        <th>Landmark</th>
+        <th>Pincode</th>
+        <th>Phone</th>
+        <th>Email</th>
+    </tr>
+    {%for i in data['user']%}
+    <tr>
+        <td>{{loop.index}}</td>        
+        <td>{{i['first_name']}} {{i['last_name']}}</td>
+        <td>{{i['house_name']}}</td>
+        <td>{{i['place']}}</td>
+        <td>{{i['landmark']}}</td>
+        <td>{{i['pincode']}}</td>
+        <td>{{i['phone']}}</td>
+        <td>{{i['email']}}</td>
+    </tr>
+    {%endfor%}
+</table>
+{%elif data['pay']%} 
+<table class="table" style="width: 400px; padding: 10px;" align="center" border="5px">
+    <tr>
+        <th>SL.No</th>
+        <th>Amount</th>
+        <th>Payment Date and Time</th>
+    </tr>
+    {%for i in data['pay']%}
+    <tr>
+        <td>{{loop.index}}</td>        
+        <td>{{i['amount']}}</td>
+        <td>{{i['date_time']}}</td>
+    </tr>{%endfor%}  
+    </table>
+{%else%}
+<table class="table" style="width: 800px; padding: 10px;" align="center" border="5px">
+    <tr>
+        <th>SL.No</th>
+        <th>Product Name</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Customer Name</th>
+        <th>Status</th>
+        <th>Accept</th>
+        <th>Reject</th>
+        <th>View Payment</th>
+        <th>Deliver</th>
+        <th>Customer Details</th>
+    </tr>
+
+    {%for i in data['all']%}
+    <tr>
+        <td>{{loop.index}}</td>        
+        <td>{{i['product_name']}}</td>
+        <td>{{i['price']}}</td>
+        <td>{{i['quantity']}}</td>
+        <td>{{i['first_name']}} {{i['last_name']}}</td>
+        <td>{{i['status']}}</td>
+        {%if i['status']=='Pending'%}
+        <td><a href="?action=accept&id={{i['order_master_id']}}" class="btn btn-success" >Accept</a></td> 
+        <td><a href="?action=reject&id={{i['order_master_id']}}" class="btn btn-success" >Reject</a></td> 
+        {%else%}
+        <td>Already Accepted</td>
+        <td>Already Accepted</td>
+       {%endif%}
+
+       {% if i['status']=='Paid' or i['status']=='Delivered' %}
+        <td><a href="?action=payment&id={{i['order_master_id']}}" class="btn btn-success" >Payment</a></td> 
+        {%else %}
+        <td>Not Paid</td>
+        {%endif%}
+
+        {%if i['status']=='Paid'%}
+        <td><a href="?action=deliver&id={{i['order_master_id']}}" class="btn btn-success" >Deliver</a></td>
+        {%elif i['status']=='Delivered'%}
+        <td>Delivered</td> 
+        {%else%}
+        <td>Not Paid</td>
+        {%endif%}
+        <td><a href="?action=customer&id={{i['user_id']}}" class="btn btn-success" >More Details</a></td> 
+    {%endfor%}
+</table>
+   {%endif%}
+</form>
+</div>
+</div>
+</section><!-- End Hero -->
+{%include 'footer.html'%}

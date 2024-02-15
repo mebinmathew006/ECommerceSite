@@ -1,0 +1,69 @@
+{% include 'user_header.html' %}
+<!-- ======= Hero Section ======= -->
+<section id="hero">
+    <div class="hero-container">
+      <div id="heroCarousel" data-bs-interval="5000" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+        <ol class="carousel-indicators" id="hero-carousel-indicators"></ol>
+
+        <div class="carousel-inner" role="listbox">
+
+          <!-- Slide 1 -->
+          <div class="carousel-item active" style="background-image: url(/static/assets/img/slide/slide-1.jpg);">
+            <div class="carousel-container">
+              <div class="carousel-content">
+                <h1 style="color: white;" class="animate__animated animate__fadeInDown">Order Product</h1>
+                <h3 style="color: rgb(167, 162, 162);" class="animate__animated animate__fadeInDown">Scroll Down</h3>
+                 <div>
+                </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </section><!-- End Hero --> 
+    <form method="post" enctype="multipart">
+
+        <table  style="width: 900px; padding: 1px;" border=5px >
+            <tr>
+                <th>SL.No</th>
+                <th>Product Name</th>
+                <th>Category Name</th>
+                <th>Shop Name</th>
+                <th>Quantity</th>
+                <th>Details</th>
+                <th>Price</th>
+                <th>Image</th>
+                <th>Select Quantity</th>
+               
+            </tr>
+            {% for i in data['all'] %}
+            <tr>
+                <input type="hidden" value="{{i['shop_id']}}" name="sid">
+                <input type="hidden" value="{{i['price']}}" name="price">
+                <td>{{loop.index}}</td>        
+                <td>{{i['product_name']}}</td>
+                <td>{{i['category_name']}}</td>
+                <td>{{i['shop_name']}}</td>
+                <td>{{i['quantity']}}</td>
+                <td>{{i['details']}}</td>
+                <td>{{i['price']}}</td>
+                <td><a href="/{{i['image']}}
+                    "><img src="/{{i['image']}}" alt="not found" width="75px" height="75px"></td></a>
+                <td><select name="quan" class="form-control">
+                    <option value="0">Quat</option>
+                    {%for j in range(i['quantity'])%}
+                    <option value="{{j+1}}">{{j+1}}</option>
+                    {%endfor%}
+                </select></td>    
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="9" align="center">
+                    <input type="submit" name="sub_order" value="Add to Cart" class="btn btn-primary">
+                </td>
+            </tr>
+        </table>
+    </form>
+    {% include 'footer.html' %}

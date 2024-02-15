@@ -1,0 +1,94 @@
+{% include 'user_header.html' %}
+<!-- ======= Hero Section ======= -->
+<section id="hero">
+    <div class="hero-container">
+      <div id="heroCarousel" data-bs-interval="5000" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+        <ol class="carousel-indicators" id="hero-carousel-indicators"></ol>
+
+        <div class="carousel-inner" role="listbox">
+
+          <!-- Slide 1 -->
+          <div class="carousel-item active" style="background-image: url(/static/assets/img/slide/slide-1.jpg);">
+            <div class="carousel-container">
+              <div class="carousel-content">
+                <h1 style="color: white;" class="animate__animated animate__fadeInDown">View Products</h1>
+                <h3 style="color: rgb(167, 162, 162);" class="animate__animated animate__fadeInDown">Scroll Down</h3>
+                 <div>
+                </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </section><!-- End Hero --> 
+
+<form method="post">
+    <table>
+        <tr>
+<input type="text" name="search" class="form-control">
+<input type="submit" name="sub_search" value="Search" class="btn btn-success">
+</tr>
+    </table>
+
+
+
+</form >
+
+<form method="post">
+
+    <table>
+        
+        <tr>Choose By Category</tr>
+
+<select  name="cat" class="form-control">
+   {% for i in data['cat']%}
+<option value="{{i['category_id']}}">{{i['category_name']}}</option>
+{%endfor%}
+</select>
+</tr></td>
+<tr><td><input type="submit" name="sub_cat" class="btn btn-primary"></td></tr>
+</table>
+
+</form>
+
+<form method="post">
+<input type="submit" name="sub_rate" value="Sort By Rating" class="btn btn-danger">
+</form>
+
+<form method="post" enctype="multipart">
+
+    <table  style="width: 900px; padding: 1px;" border=5px >
+        <tr>
+            <th>SL.No</th>
+            <th>Product Name</th>
+            <th>Category Name</th>
+            <th>Shop Name</th>
+            <th>Quantity</th>
+            <th>Details</th>
+            <th>Price</th>
+            <th>Image</th>
+            <th>Order</th>
+        </tr>
+        {% for i in data['all'] %}
+        <tr>
+            <td>{{loop.index}}</td>        
+            <td>{{i['product_name']}}</td>
+            <td>{{i['category_name']}}</td>
+            <td>{{i['shop_name']}}</td>
+            <td>{{i['quantity']}}</td>
+            <td>{{i['details']}}</td>
+            <td>{{i['price']}}</td>
+            <td><a href="/{{i['image']}}
+                "><img src="/{{i['image']}}" alt="not found" width="75px" height="75px"></td></a>
+                {% if i['quantity']<=0 %}
+             <th>Out of Stock</th>
+             {%else%}
+            <td><a href="user_order_product?pid={{i['product_id']}}">View</a></td>    
+            {%endif%}
+        </tr>
+        {% endfor %}
+    </table>
+</form>
+{% include 'footer.html' %}

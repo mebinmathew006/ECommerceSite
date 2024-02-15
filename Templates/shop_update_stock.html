@@ -1,0 +1,67 @@
+{%include 'shop_header.html'%}
+<!-- ======= Hero Section ======= -->
+<section id="hero">
+    <div class="hero-container">
+      <div id="heroCarousel" data-bs-interval="5000" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+        <ol class="carousel-indicators" id="hero-carousel-indicators"></ol>
+
+        <div class="carousel-inner" role="listbox">
+
+          <!-- Slide 1 -->
+          <div class="carousel-item active" style="background-image: url(/static/assets/img/slide/slide-1.jpg);">
+            <div class="carousel-container">
+              <div class="carousel-content">
+                <h1 style="color: white;" class="animate__animated animate__fadeInDown">View and Update Stock</h1>
+                <h3 style="color: rgb(167, 162, 162);" class="animate__animated animate__fadeInDown">Scroll Down</h3>
+                 <div>
+                </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </section><!-- End Hero --> 
+  <form method="post">
+            {%if data['up']==0%} 
+    <h1>Update Stock</h1>
+    <table class="table" style=" width: 600px;" align="center">
+        
+        
+        
+        <tr>
+            <td >
+                <input type="text"  name="stock" class="form-control" required pattern="[0-9 ]+$">
+            </td>
+        </tr>  
+       <tr>
+        <td align="center">
+            <input type="submit" name="upd_stock" value="Update" class="btn btn-primary">
+        </td>
+    </tr>
+       
+        
+    </table>
+   {%else%}
+    
+    <table class="table" style=" padding: 10px;">
+        <tr>
+            <th>SL.No</th>
+            <th>Name</th>
+            <th>Quantity</th>
+            <th>Updated Time</th>
+        </tr>
+        {%for i in data['all']%}
+        <tr>
+            <td>{{loop.index}}</td>        
+            <td>{{i['product_name']}}</td>
+            <td>{{i['quantity']}}</td>
+            <td>{{i['date_time']}}</td>  
+            <td><a href="?action=update&st_id={{i['stock_id']}}" class="btn btn-success">Update Stock</a></td>
+        </tr>
+        {%endfor%}
+    </table>
+   {%endif%}  
+          </form>
+{%include 'footer.html'%}

@@ -1,0 +1,90 @@
+{%include 'user_header.html'%}
+<!-- ======= Hero Section ======= -->
+<section id="hero">
+    <div class="hero-container">
+      <div id="heroCarousel" data-bs-interval="5000" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+        <ol class="carousel-indicators" id="hero-carousel-indicators"></ol>
+
+        <div class="carousel-inner" role="listbox">
+
+          <!-- Slide 1 -->
+          <div class="carousel-item active" style="background-image: url(/static/assets/img/slide/slide-1.jpg);">
+            <div class="carousel-container">
+              <div class="carousel-content">
+                <h1 style="color: white;" class="animate__animated animate__fadeInDown">View Cart</h1>
+                <h3 style="color: rgb(167, 162, 162);" class="animate__animated animate__fadeInDown">Scroll Down</h3>
+                 <div>
+                </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </section><!-- End Hero --> 
+<form method="post" > 
+{%if data['check']==0%}
+<h1>Payment Details</h1> 
+    <table class="table" style="width: 500px; border: 0ch;">
+                        
+                        
+        <tr>
+            <th>Name</th>
+            <td><input type="text" name="name" required pattern="[A-Za-z ]+$" class="form-control" class="form-control"></td>
+        </tr>
+        <tr>
+            <th>Card Number</th>
+            <td><input type="text" name="cno" required pattern="[0-9]{16}" class="form-control" class="form-control"></td>
+        </tr>
+                            
+        <tr>
+            <th>Cvv</th>
+            <td><input type="text" name="cvv"required pattern="[0-9]{3}" class="form-control" class="form-control"></td>
+        </tr>
+        
+        <tr>
+            <th>Exp.Date</th>
+            <td><input type="date" name="edate"required class="form-control" class="form-control"></td>
+        </tr>
+        <tr>
+            <tr>
+                <th>Amount</th>
+                <th><input type="text" name="amt" value="{{data['total']}}" readonly required class="form-control" class="form-control"></td></th>
+            </tr>
+            
+            <td colspan="2" align="center"><input type="submit" name="pay" value="Pay" class="btn btn-primary"></td>
+        </tr>
+    </table>
+{%else%}
+
+<table class="table"  align="center" >
+       <tr>
+           <th>Sl.No</th>
+           <th>Product Name</th>
+           <th>Details</th>
+           <th>Rate</th>
+           <th>Quantity</th>
+           
+       </tr>
+        {%for i in data['all']%}
+        <tr>
+           <td>{{loop.index}}</td>
+           <td>{{i['product_name']}}</td>
+           <td>{{i['details']}}</td>
+           <td>{{i['amount']}}</td>
+           <td>{{i['quantity']}}</td>{%endfor%}
+        </tr><tr>
+          
+          {%if data['all']%}
+          <td>Grand Total={{data['total']}}</td>
+            <td colspan="3"><a class="btn btn-success" href="?action=buy&om_id={{data['all'][0]['order_master_id']}} "align="center">Buy</a></td>
+            
+       
+        {%endif%}</tr>
+</table>
+
+
+{%endif%}
+</form>
+{%include 'footer.html'%}

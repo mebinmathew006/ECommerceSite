@@ -1,0 +1,134 @@
+{%include 'shop_header.html'%}
+ <!-- ======= Hero Section ======= -->
+ <section id="hero">
+    <div class="hero-container">
+      <div id="heroCarousel" data-bs-interval="5000" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+        <ol class="carousel-indicators" id="hero-carousel-indicators"></ol>
+
+        <div class="carousel-inner" role="listbox">
+
+          <!-- Slide 1 -->
+          <div class="carousel-item active" style="background-image: url(/static/assets/img/slide/slide-1.jpg);">
+            <div class="carousel-container">
+              <div class="carousel-content">
+                <h1 style="color: white;" class="animate__animated animate__fadeInDown">Manage Products</h1>
+                <h3 style="color: rgb(167, 162, 162);" class="animate__animated animate__fadeInDown">Scroll Down</h3>
+                 <div>
+                </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </section><!-- End Hero --> 
+  <form method="post" enctype="multipart/form-data" >
+            {%if data['up']%} 
+    <h1 >Update Product</h1>
+    <table class="table" style="width: 600px;" align="center">
+        
+        <tr>
+            <th>Category</th>
+            <td><select name="category" class="form-control">
+                <option value="{{data['up'][0]['category_id']}}">{{data['up'][0]['category_name']}}</option>
+                {% for i in data['category']%}
+                {%if data['up'][0]['category_name']==i['category_name']%}
+                {%else%}
+                <option value="{{i['category_id']}}">{{i['category_name']}}</option>{%endif%}
+                {%endfor%}</select>
+                
+            </td></tr>
+            <tr>
+                <th>Product Name</th>
+                <td><input type="text" name="pname" required class="form-control" value="{{data['up'][0]['product_name']}}"></td>
+            </tr>
+            <tr>
+                <th>Image</th>
+                <td><input type="file" name="img"  class="form-control" accept="image/*" value="/{{data['up'][0]['image']}}"></td>
+                <td><a href="/{{data['up'][0]['image']}}" ><img src="/{{data['up'][0]['image']}}" alt="not found" width="100px"></a></td>
+            </tr>      
+                       
+            <tr>
+                <th>Price</th>
+                <td><input type="text" name="price" required class="form-control"pattern="[0-9 ]+$" value="{{data['up'][0]['price']}}"></td>
+            </tr>
+            
+            <tr>
+                <th>Details</th>
+                <td><textarea name="details">{{data['up'][0]['details']}}</textarea></td>
+            </tr>
+            <td align="center" colspan="2"><input type="submit"  name="upd_pro" value="Update" class="btn btn-primary"></td>
+        </tr>
+        
+    </table>
+    
+    {%else%}
+    <h1 >Add Product</h1>
+
+    <table style=" width: 600px;border-collapse: separate; border-spacing: 10px;"align="center" >
+        
+        <tr>
+            <th>Category</th>
+            <td><select name="category" class="form-control">
+                {% for i in data['category']%}
+                <option value="{{i['category_id']}}">{{i['category_name']}}</option>
+                {%endfor%}</select>
+                
+            </td>
+        </tr>
+        <tr>
+            <th>Product Name</th>
+            <td><input type="text" name="product_name" required  class="form-control"></td>
+        </tr>
+        <tr>
+            <th>Image</th>
+            <td><input type="file" name="img" required class="form-control" accept="image/*"></td>
+        </tr>      
+                 
+        <tr>
+            <th>Price</th>
+            <td><input type="text" name="price" required required pattern="[0-9 ]+$" class="form-control"></td>
+        </tr>
+        
+        <tr>
+            <th>Details</th>
+            <td><textarea name="details" ></textarea></td>
+        </tr>
+        <tr>
+            <td align="center" colspan="2"><input type="submit"  name="add_pro" value="Add" class="btn btn-primary"></td>
+        </tr>  
+       
+       
+        
+    </table>
+    {%endif%}
+    
+    <table  style=" padding: 10px;border-collapse: separate; border-spacing: 10px;"border="10">
+        <tr>
+            <th>SL.No</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Details</th>
+            <th>Image</th>
+           
+            
+            
+        </tr>
+        {%for i in data['all']%}
+        <tr>
+            <td>{{loop.index}}</td>        
+            <td>{{i['product_name']}}</td>
+            <td>{{i['category_name']}}</td>
+            <td>{{i['price']}}</td>
+            <td>{{i['details']}}</td>    
+            <td><a href="/{{i['image']}}"><img src="/{{i['image']}}" alt="not found" width="100px"></a></td>
+            <td ><a href="?action=delete&p_id={{i['product_id']}}" class="btn btn-success">delete</a></td>
+            <td><a href="?action=update&p_id={{i['product_id']}}" class="btn btn-success">Update</a></td>
+        </tr>
+        {%endfor%}
+    </table>
+    
+          </form>
+{%include 'footer.html'%}

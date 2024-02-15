@@ -1,0 +1,68 @@
+{%include 'user_header.html'%}
+<!-- ======= Hero Section ======= -->
+<section id="hero">
+    <div class="hero-container">
+      <div id="heroCarousel" data-bs-interval="5000" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+        <ol class="carousel-indicators" id="hero-carousel-indicators"></ol>
+
+        <div class="carousel-inner" role="listbox">
+
+          <!-- Slide 1 -->
+          <div class="carousel-item active" style="background-image: url(/static/assets/img/slide/slide-1.jpg);">
+            <div class="carousel-container">
+              <div class="carousel-content">
+                <h1 style="color: white;" class="animate__animated animate__fadeInDown">Send Compliant and View Replay  </h1>
+                <h3 style="color: rgb(167, 162, 162);" class="animate__animated animate__fadeInDown">Scroll Down</h3>
+                 <div>
+                </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </section><!-- End Hero --> 
+        <h2></h2>
+        
+  <form method="post">
+    
+
+    <h2>Send Compliant</h2>
+
+    <table  style="width: 600px;">
+        
+        <tr>
+            <th>Compliant</th>
+            <td><textarea name="comp"></textarea></td>
+        </tr>
+        
+        <tr>
+            <td align="center" colspan="2
+            "><input type="submit"  name="sub_comp" value="Send" class="btn btn-primary"></td>
+        </tr>
+        
+    </table>
+    
+    <table  style="border-collapse: separate; border-spacing: 10px;"border="5">
+        <tr>
+            <th>SL.No</th>
+            <th>Complaint</th>
+            <th>Date and Time</th>
+            <th>Replay</th>
+        </tr>
+        {%for i in data['all']%}
+        <tr>
+            <td>{{loop.index}}</td>        
+            <td>{{i['complaint']}}</td>
+            <td>{{i['date_time']}}</td>
+            {%if i['reply']=="pending"%}
+            <td>Not Replayed</td>
+            {%else%}
+            <td>{{i['reply']}}</td>
+            {%endif%}
+        </tr>
+        {%endfor%}
+    </table>
+          </form>
+{%include 'footer.html'%}
